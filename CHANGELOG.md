@@ -2,6 +2,15 @@
 
 Versions: integration `kaptain` / Android app.
 
+## 0.31.4 / app 0.23.2 (2026-12-21)
+
+### Fixed
+- **Tablets stop reporting every 5 seconds.** The app sent its full state to Home
+  Assistant every 5 seconds, even when nothing had changed. It now reports when something
+  changes, and otherwise every 60 seconds. Readings that don't send a report of their own,
+  such as the battery level, can now be up to a minute old.
+- The integration only changes to offer app 0.23.2: use *Update all* on the *Apps* card.
+
 ## 0.31.3 / app 0.23.1 (2026-12-21)
 
 ### Security
