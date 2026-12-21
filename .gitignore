@@ -1,0 +1,43 @@
+# Android / Gradle
+.gradle/
+build/
+local.properties
+captures/
+*.apk
+*.aab
+*.iml
+.idea/
+.cxx/
+.externalNativeBuild/
+
+# Signing material: never commit
+*.jks
+*.keystore
+keystore.properties
+*.p12
+*.pk8
+*.pem
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Node (fleet panel, later)
+node_modules/
+
+# OS / editors
+.DS_Store
+Thumbs.db
+.vscode/
+
+# Kotlin compiler daemon logs
+.kotlin/
+.pytest_inner.sh
+
+# Deploy settings and credentials (scripts/relay_deploy.py)
+deploy.local.json

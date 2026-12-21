@@ -1,0 +1,23 @@
+{
+  "domain": "kaptain",
+  "name": "Kiosk Kaptain",
+  "codeowners": [
+    "@amartins14"
+  ],
+  "config_flow": true,
+  "dependencies": [
+    "assist_pipeline",
+    "assist_satellite",
+    "frontend",
+    "http",
+    "panel_custom",
+    "websocket_api"
+  ],
+  "documentation": "https://github.com/amartins14/HA-Kiosk-Kaptain",
+  "integration_type": "hub",
+  "iot_class": "local_push",
+  "issue_tracker": "https://github.com/amartins14/HA-Kiosk-Kaptain/issues",
+  "requirements": [],
+  "single_config_entry": true,
+  "version": "0.31.3"
+}

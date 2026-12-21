@@ -1,0 +1,159 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Kiosk Kaptain",
+        "description": "Manage your wall tablets from Home Assistant. After adding this, install the Kiosk Kaptain app on a tablet and sign in; the tablet then appears in the Kiosk Kaptain panel waiting for adoption."
+      }
+    },
+    "abort": {
+      "single_instance_allowed": "Kiosk Kaptain is already set up."
+    }
+  },
+  "entity": {
+    "binary_sensor": {
+      "online": {
+        "name": "Online"
+      },
+      "motion": {
+        "name": "Motion"
+      },
+      "charging": {
+        "name": "Charging"
+      },
+      "adb_wifi": {
+        "name": "ADB over Wi-Fi"
+      }
+    },
+    "sensor": {
+      "battery": {
+        "name": "Battery"
+      },
+      "page": {
+        "name": "Current page"
+      }
+    },
+    "text": {
+      "dashboard": {
+        "name": "Dashboard"
+      }
+    },
+    "button": {
+      "reload": {
+        "name": "Reload dashboard"
+      },
+      "capture": {
+        "name": "Capture screen"
+      },
+      "talk": {
+        "name": "Talk"
+      }
+    },
+    "image": {
+      "screen_capture": {
+        "name": "Screen capture"
+      }
+    },
+    "select": {
+      "kiosk_mode": {
+        "name": "Kiosk mode",
+        "state": {
+          "off": "Off",
+          "launcher": "Home app",
+          "locked": "Locked"
+        }
+      },
+      "pipeline": {
+        "name": "Assistant",
+        "state": {
+          "preferred": "Preferred"
+        }
+      },
+      "vad_sensitivity": {
+        "name": "Finished speaking detection",
+        "state": {
+          "default": "Default",
+          "aggressive": "Aggressive",
+          "relaxed": "Relaxed"
+        }
+      }
+    },
+    "switch": {
+      "motion_detection": {
+        "name": "Motion detection"
+      },
+      "security_camera": {
+        "name": "Security camera"
+      },
+      "screen": {
+        "name": "Screen"
+      },
+      "adb": {
+        "name": "ADB debugging"
+      }
+    },
+    "camera": {
+      "camera": {
+        "name": "Camera"
+      }
+    },
+    "number": {
+      "brightness": {
+        "name": "Brightness"
+      }
+    },
+    "assist_satellite": {
+      "assist_satellite": {
+        "name": "Assist"
+      }
+    }
+  },
+  "services": {
+    "navigate": {
+      "name": "Show page",
+      "description": "Show a page on tablets now. Their assigned dashboard is unchanged; use the Dashboard entity for that.",
+      "fields": {
+        "path": {
+          "name": "Path",
+          "description": "Path within Home Assistant, starting with /."
+        }
+      }
+    },
+    "reload_page": {
+      "name": "Reload dashboard",
+      "description": "Reload the page shown on tablets."
+    },
+    "wake": {
+      "name": "Wake screen",
+      "description": "Turn tablet screens on and restart their brightness schedule.",
+      "fields": {
+        "level": {
+          "name": "Brightness",
+          "description": "Hold this brightness until the next touch or motion."
+        }
+      }
+    },
+    "screen_off": {
+      "name": "Turn screen off",
+      "description": "Turn tablet screens off until touch, motion or Wake."
+    },
+    "capture_screen": {
+      "name": "Capture screen",
+      "description": "Update each tablet's Screen capture image."
+    },
+    "camera_snapshot": {
+      "name": "Camera snapshot",
+      "description": "Take a camera picture on tablets whose camera is allowed."
+    },
+    "install_app": {
+      "name": "Install app",
+      "description": "Install an app uploaded in the Kiosk Kaptain panel (Apps) on each tablet, over Wi-Fi. Silent where Kaptain is Device Owner; otherwise the tablet asks to confirm.",
+      "fields": {
+        "file": {
+          "name": "App file",
+          "description": "The file name shown in the panel's Apps card."
+        }
+      }
+    }
+  }
+}
