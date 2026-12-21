@@ -14,6 +14,7 @@ from homeassistant.helpers import device_registry as dr
 from custom_components.kaptain import apps as app_store
 from custom_components.kaptain.apps import InvalidApk, parse_manifest
 from custom_components.kaptain.const import APP_VERSION
+from custom_components.kaptain.registry import async_find_device
 
 from .helpers import INSTALL_ID, adopted_tablet
 
@@ -127,7 +128,7 @@ async def test_install_sends_a_download_link(hass, setup_entry, hass_ws_client, 
 async def test_install_app_action(hass, setup_entry, hass_ws_client, hass_client, apps_folder):
     tablet, _ = await adopted_tablet(hass, hass_ws_client)
     info = await (await _upload(await hass_client(), apk())).json()
-    device = dr.async_get(hass).async_get_device(identifiers={("kaptain", INSTALL_ID)})
+    device = async_find_device(hass, setup_entry.entry_id, INSTALL_ID)
     task = hass.async_create_task(hass.services.async_call(
         "kaptain", "install_app", {"device_id": device.id, "file": info["file"]}, blocking=True, return_response=True))
     event = await tablet.until("action")

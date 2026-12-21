@@ -2,6 +2,13 @@
 
 Versions: integration `kaptain` / Android app.
 
+## Unreleased
+
+### Changed
+- Tests only, nothing that ships: the test run against Home Assistant 2026.12 passes again.
+  `scripts/test_ha_release.sh` now uses the package versions that the tested Home Assistant
+  release pins, and one test no longer uses a device lookup that Home Assistant deprecated.
+
 ## 0.31.4 / app 0.23.2 (2026-12-21)
 
 ### Fixed
