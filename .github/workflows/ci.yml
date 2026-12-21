@@ -1,0 +1,85 @@
+name: CI
+
+# Actions minutes are scarce, so CI is split by area: this workflow covers the Home
+# Assistant integration and the fleet panel, android.yml covers the app. Each runs once per
+# pull request, only when its own files change (docs-only changes run nothing), and a newer
+# push to the same branch cancels the older run. Run it by hand with workflow_dispatch.
+on:
+  pull_request:
+    paths:
+      - "custom_components/**"
+      - "tests/**"
+      - "scripts/**"
+      - "requirements_test.txt"
+      - "pyproject.toml"
+      - "hacs.json"
+      - ".github/workflows/ci.yml"
+  workflow_dispatch:
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.head_ref || github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  integration:
+    # One job instead of four: Actions bills each job rounded up to a whole minute. Every
+    # check step runs even when an earlier one fails, so one run reports all failures.
+    # uv installs the test dependencies in seconds where pip took one to two minutes.
+    name: Integration, panel and hassfest
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5.6.0
+        with:
+          python-version: |
+            3.14
+            3.13
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version: "22"
+      - name: Install uv
+        run: python3.13 -m pip install -q uv
+
+      - name: hassfest
+        if: ${{ !cancelled() }}
+        uses: home-assistant/actions/hassfest@07f46fd2e19967768b5fd3000f91f857452b767c # 2026.11.0
+
+      - name: Fleet panel syntax check and render tests
+        if: ${{ !cancelled() }}
+        run: |
+          node --check custom_components/kaptain/frontend/panel.js
+          node --test tests/test_panel.mjs
+
+      # Python 3.13 gets the newest plugin that still supports it (HA 2026.2).
+      - name: HA integration tests (Python 3.13)
+        if: ${{ !cancelled() }}
+        run: |
+          uv venv -q -p 3.13 /tmp/venv313
+          . /tmp/venv313/bin/activate
+          uv pip install -q -r requirements_test.txt
+          python scripts/ha_component_requirements.py > /tmp/ha_reqs.txt
+          uv pip install -q -r /tmp/ha_reqs.txt
+          pytest -q tests
+
+      - name: HA 2026.12.0 integration tests (Python 3.14)
+        if: ${{ !cancelled() }}
+        run: |
+          uv venv -q -p 3.14 /tmp/venv314
+          . /tmp/venv314/bin/activate
+          scripts/test_ha_release.sh 2026.12.0
+
+  hacs:
+    name: HACS validation
+    # HACS can't validate a private repository, so this only runs once the repo is public.
+    if: ${{ !github.event.repository.private }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: hacs/action@d556e736723344f83838d08488c983a15381059a # 22.5.0
+        with:
+          category: integration
+          ignore: brands

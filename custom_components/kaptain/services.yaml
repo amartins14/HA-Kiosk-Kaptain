@@ -1,0 +1,47 @@
+navigate:
+  target:
+    entity:
+      integration: kaptain
+  fields:
+    path:
+      required: true
+      example: /lovelace/my-dashboard
+      selector:
+        text:
+reload_page:
+  target:
+    entity:
+      integration: kaptain
+wake:
+  target:
+    entity:
+      integration: kaptain
+  fields:
+    level:
+      selector:
+        number:
+          min: 1
+          max: 100
+          unit_of_measurement: "%"
+screen_off:
+  target:
+    entity:
+      integration: kaptain
+capture_screen:
+  target:
+    entity:
+      integration: kaptain
+camera_snapshot:
+  target:
+    entity:
+      integration: kaptain
+install_app:
+  target:
+    entity:
+      integration: kaptain
+  fields:
+    file:
+      required: true
+      example: io.github.amartins14.kaptain-0.23.0.apk
+      selector:
+        text:

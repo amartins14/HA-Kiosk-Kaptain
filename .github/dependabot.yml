@@ -1,0 +1,13 @@
+# Keeps the commit-SHA pins in .github/workflows/ up to date. When actions publish new
+# releases, Dependabot opens one grouped PR that updates their SHAs and version comments.
+version: 2
+updates:
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+    groups:
+      github-actions:
+        patterns: ["*"]
+    commit-message:
+      prefix: ci

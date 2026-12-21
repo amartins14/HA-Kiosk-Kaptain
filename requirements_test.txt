@@ -1,0 +1,12 @@
+# Home Assistant 2026.2.3. When updating the harness, copy the requirements of the
+# components Kaptain loads (camera, assist_pipeline, assist_satellite, conversation,
+# frontend) from that HA version's manifests: the harness does not install them.
+pytest-homeassistant-custom-component==0.13.316
+PyTurboJPEG==1.8.0
+ha-ffmpeg==3.2.2
+hassil==3.5.0
+home-assistant-frontend==20260128.6
+home-assistant-intents==2026.1.28
+mutagen==1.47.0
+pymicro-vad==1.0.1
+pyspeex-noise==1.0.2
