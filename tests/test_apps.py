@@ -5,8 +5,10 @@ import hashlib
 import io
 import json
 import struct
+import time
 import zipfile
 from pathlib import Path
+from types import SimpleNamespace
 
 import pytest
 from homeassistant.helpers import device_registry as dr
@@ -45,8 +47,8 @@ def axml(package: str, version_code: int, version_name: str) -> bytes:
 def apk(package: str = app_store.KAPTAIN_PACKAGE, version_code: int = 34, version_name: str = "0.23.0") -> bytes:
     out = io.BytesIO()
     with zipfile.ZipFile(out, "w") as z:
-        z.writestr("AndroidManifest.xml", axml(package, version_code, version_name))
-        z.writestr("classes.dex", b"dex\n035\0" + b"\0" * 100)
+        z.writestr(zipfile.ZipInfo("AndroidManifest.xml"), axml(package, version_code, version_name))
+        z.writestr(zipfile.ZipInfo("classes.dex"), b"dex\n035\0" + b"\0" * 100)
     return out.getvalue()
 
 
@@ -54,6 +56,14 @@ def apk(package: str = app_store.KAPTAIN_PACKAGE, version_code: int = 34, versio
 def apps_folder(hass, tmp_path):
     app_store.store(hass).folder = tmp_path / "kaptain_apps"
     return tmp_path / "kaptain_apps"
+
+
+def test_apk_is_the_same_whenever_it_is_built(monkeypatch):
+    now = [1_700_000_000.0]
+    monkeypatch.setattr(zipfile, "time", SimpleNamespace(time=lambda: now[0], localtime=time.localtime))
+    first = apk()
+    now[0] += 10
+    assert apk() == first
 
 
 def test_manifest_is_read():
