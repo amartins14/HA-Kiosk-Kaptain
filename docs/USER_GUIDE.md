@@ -513,6 +513,20 @@ while Home Assistant starts.
 **"This tablet's WebView is too old to sign in safely".** Update *Android System WebView*
 (on some tablets, *Chrome*) from the Play Store, then sign in again (app 0.23.1 or later).
 
+**"This tablet is linked to another Home Assistant user".** A tablet stays linked to the
+user it first signed in with. Tap the message to open the local settings (enter the PIN if
+one is set), choose *Sign out* and sign in as that user. To move the tablet to a different
+user instead, an administrator removes it in the Kiosk Kaptain panel; then sign out and
+sign in again on the tablet, and adopt it.
+
+**"Update the app or integration".** The app and the integration are too far apart to talk
+to each other. Update the one that is behind (the integration through HACS; the app from the
+panel's *Apps* card or by installing the newer APK), then restart the app, or tap
+*Reconnect* in the local settings (tap the top-left corner five times).
+
+In both cases the tablet stops trying by itself until you sign in again or the app restarts.
+*Reconnect* makes one new attempt.
+
 **Settings pending.** The tablet is offline or has not reconnected yet. It applies the
 latest settings as soon as it connects.
 

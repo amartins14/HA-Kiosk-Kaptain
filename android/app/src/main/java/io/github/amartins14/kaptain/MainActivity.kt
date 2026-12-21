@@ -441,13 +441,20 @@ class MainActivity : Activity(), Core.Ui {
             else -> {
                 root.removeCallbacks(markLost)
                 lostScheduled = false
-                if (haLost) {
+                if (state.isRefusal && haStarting) {
+                    // No "running" event follows a refusal: stop waiting and load what HA serves.
+                    haStarting = false
+                    haLost = false
+                    root.removeCallbacks(giveUpWaiting)
+                    loadDashboard(currentPage)
+                    updateStartingCover()
+                } else if (haLost) {
                     haLost = false
                     updateStartingCover()
                 }
             }
         }
-        if (state == ControlConnection.State.PENDING || state == ControlConnection.State.ADOPTED) {
+        if (state == ControlConnection.State.PENDING || state == ControlConnection.State.ADOPTED || state.isRefusal) {
             // HA is reachable again: reset the dashboard retry, and reload if it failed meanwhile.
             reloadDelayMs = 2_000L
             if (root.removeCallbacks(reloadDashboard)) reloadDashboard.run()
@@ -463,8 +470,17 @@ class MainActivity : Activity(), Core.Ui {
                 onSessionEnded()
                 return
             }
+            ControlConnection.State.REFUSED -> getString(R.string.status_refused)
+            ControlConnection.State.UPDATE_NEEDED -> getString(R.string.status_update_needed)
         }
         statusChip.text = text
+        // A refused tablet signs out from the local settings, behind the PIN when one is set.
+        if (state == ControlConnection.State.REFUSED) {
+            statusChip.setOnClickListener { openLocalSettings() }
+        } else {
+            statusChip.setOnClickListener(null)
+            statusChip.isClickable = false
+        }
         statusChip.visibility = if (text == null) View.GONE else View.VISIBLE
         statusChip.bringToFront()
     }
@@ -548,8 +564,11 @@ class MainActivity : Activity(), Core.Ui {
             Mode.DASHBOARD -> {
                 pageFailed = true
                 updateStartingCover()
-                statusChip.text = getString(R.string.status_offline)
-                statusChip.visibility = View.VISIBLE
+                // A refusal says more than "unreachable", and nothing would bring it back.
+                if (!core.connectionState.isRefusal) {
+                    statusChip.text = getString(R.string.status_offline)
+                    statusChip.visibility = View.VISIBLE
+                }
                 val delay = reloadDelayMs
                 reloadDelayMs = (reloadDelayMs * 2).coerceAtMost(60_000)
                 root.removeCallbacks(reloadDashboard)

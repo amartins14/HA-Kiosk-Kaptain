@@ -2,6 +2,17 @@
 
 Versions: integration `kaptain` / Android app.
 
+## 0.31.5 / app 0.23.3 (2026-12-21)
+
+### Fixed
+- **A tablet Home Assistant refuses now says why, and stops retrying.** It used to show
+  *Home Assistant unreachable — retrying* for ever. A tablet linked to another Home
+  Assistant user now says so; tap the message to open its local settings (with the PIN
+  when one is set), then sign out and sign in as the right user. An app and integration
+  that don't speak the same protocol show *Update the app or integration*. *Reconnect*
+  in the local settings tries once more.
+- The integration only changes to offer app 0.23.3: use *Update all* on the *Apps* card.
+
 ## 0.31.4 / app 0.23.2 (2026-12-21)
 
 ### Fixed

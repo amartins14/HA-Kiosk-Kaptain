@@ -146,6 +146,8 @@ class Core(private val context: Context) : ControlConnection.Listener {
     fun signOut() {
         stop()
         tokens.signOut()
+        // The next sign-in must not start out showing how the last session ended.
+        connectionState = ControlConnection.State.CONNECTING
     }
 
     /** Ask for a state report soon (coalesces bursts of changes). */

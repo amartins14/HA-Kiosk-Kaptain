@@ -2,11 +2,11 @@
 
 DOMAIN = "kaptain"
 PROTOCOL = 1
-VERSION = "0.31.4"
+VERSION = "0.31.5"
 # The app version this integration goes with: its APK is fetched from the GitHub release
 # that carries kaptain-<APP_VERSION>.apk, for installing and updating tablets over Wi-Fi.
 # Kept equal to the app's versionName (a test checks it).
-APP_VERSION = "0.23.2"
+APP_VERSION = "0.23.3"
 
 PANEL_URL = "kiosk-kaptain"
 STATIC_URL = "/kaptain_static"
