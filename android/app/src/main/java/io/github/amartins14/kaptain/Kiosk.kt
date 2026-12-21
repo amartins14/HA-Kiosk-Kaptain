@@ -158,6 +158,20 @@ class KioskController(
 }
 
 /**
+ * Remembers the last value it was given, starting at false, and reports only a change.
+ * No Android types: covered by plain JVM tests.
+ */
+class FlagChange {
+    private var last = false
+
+    fun update(value: Boolean, changed: () -> Unit) {
+        if (value == last) return
+        last = value
+        changed()
+    }
+}
+
+/**
  * Hides HA's sidebar (with the menu buttons that open it) and/or the dashboard toolbar
  * inside Kaptain's own WebView only (never for other HA users). This is the one part that
  * depends on HA's internal page structure: it is kept here, re-applied every second (HA
@@ -168,16 +182,18 @@ class NavigationHider(private val webView: WebView) {
     @Volatile var hidden: Boolean = false
         private set
 
+    private val seen = FlagChange()
+
     fun apply(sidebar: Boolean, toolbar: Boolean) {
         webView.evaluateJavascript(script(sidebar, toolbar), null)
         if (!sidebar && !toolbar) hidden = false
     }
 
-    /** Reads whether the last pass found and hid the parts. */
-    fun refresh(done: () -> Unit) {
+    /** Reads whether the last pass found and hid the parts; calls [changed] only when that flipped. */
+    fun refresh(changed: () -> Unit) {
         webView.evaluateJavascript("!!window.__kaptainNavOk") { value ->
             hidden = value == "true"
-            done()
+            seen.update(hidden, changed)
         }
     }
 

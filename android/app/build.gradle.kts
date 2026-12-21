@@ -13,8 +13,8 @@ android {
         applicationId = "io.github.amartins14.kaptain"
         minSdk = 26
         targetSdk = 35
-        versionCode = 35
-        versionName = "0.23.1"
+        versionCode = 36
+        versionName = "0.23.2"
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
         ndk {
             // The SM-T580 and most older tablets run 32-bit Android; newer ones 64-bit.
