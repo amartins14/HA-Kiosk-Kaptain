@@ -71,6 +71,19 @@ also need the tablet to be adopted.
  "device": {"manufacturer": "samsung", "model": "SM-T580", "android_version": "8.1.0", "sdk": 27}}
 ```
 
+Errors, and what the app does (`unauthorized` and `unsupported_protocol` handling from
+app 0.23.2):
+
+| Code | Meaning | App |
+| --- | --- | --- |
+| `unauthorized` | The `installation_id` is registered to another HA user. | Says so, closes the connection and stops. Recover by signing in as that user, or have an administrator remove the tablet and then sign in again. |
+| `unsupported_protocol` | The integration speaks another `protocol`. | Says "Update the app or integration", closes the connection and stops. Recover by updating whichever is behind, then restart the app or tap *Reconnect*. |
+| `unknown_command` | The integration is not loaded. | Says it is not installed and tries again after 10 s. |
+| anything else (`invalid_format`, `not_loaded`, …) | | Shows offline and retries, waiting 2 s and doubling up to 60 s. |
+
+After a refusal, the app makes no further attempt until someone signs in again or the app
+restarts. *Reconnect* in the local settings makes one attempt.
+
 Result: `{"status": "pending" | "adopted" | "rejected", "name": "...", "ha": {...}}`, where
 `ha` is the `ha` event below (from 0.11.0). A rejected
 tablet gets no subscription. Otherwise the subscription stays open while the tablet is

@@ -30,7 +30,11 @@ class ControlConnection(
     http: OkHttpClient,
     private val listener: Listener,
 ) {
-    enum class State { CONNECTING, OFFLINE, INTEGRATION_MISSING, PENDING, ADOPTED, REJECTED, SESSION_EXPIRED }
+    enum class State { CONNECTING, OFFLINE, INTEGRATION_MISSING, PENDING, ADOPTED, REJECTED, SESSION_EXPIRED, REFUSED, UPDATE_NEEDED;
+
+        /** Home Assistant refused to register this tablet and will keep doing so: nothing retries by itself. */
+        val isRefusal get() = this == REFUSED || this == UPDATE_NEEDED
+    }
 
     interface Listener {
         fun onState(state: State)
@@ -79,9 +83,10 @@ class ControlConnection(
         }
     }
 
-    /** Reconnect now (after a network change or from the local settings screen). */
+    /** Reconnect now, from the local settings screen. After a refusal this is one new attempt. */
     fun reconnect() {
         scheduler.execute {
+            if (state.isRefusal) running = true
             socket?.cancel()
             socket = null
             backoffSeconds = 2
@@ -295,23 +300,33 @@ class ControlConnection(
     }
 
     private fun onRegisterResult(ws: WebSocket, msg: JSONObject) {
+        if (!running) return  // Stopped (signing out) while the reply was queued.
         if (msg.optBoolean("success")) {
             msg.optJSONObject("result")?.optJSONObject("ha")?.let { onHomeAssistant(it) }
             applyStatus(msg.optJSONObject("result")?.optString("status"))
             return
         }
         val code = msg.optJSONObject("error")?.optString("code")
-        if (code == "unknown_command") {
+        val failure = registerFailureState(code)
+        if (failure == State.INTEGRATION_MISSING) {
             // Integration not installed, or HA is still starting and has not loaded it
             // yet (common right after an HA restart). Check again soon either way.
-            emit(State.INTEGRATION_MISSING)
+            emit(failure)
             ws.close(1000, null)
             socket = null
             scheduler.schedule({ connect() }, INTEGRATION_RETRY_SECONDS, TimeUnit.SECONDS)
+        } else if (failure.isRefusal) {
+            Log.w(TAG, "register refused: $code")
+            // Dropping the socket first makes its close and failure callbacks do nothing.
+            running = false
+            socket = null
+            ws.close(1000, null)
+            failReplies()
+            emit(failure)
         } else {
             Log.w(TAG, "register failed: $code")
             ws.close(1000, null)
-            retry(State.OFFLINE)
+            retry(failure)
         }
     }
 
@@ -358,4 +373,12 @@ class ControlConnection(
         const val PROTOCOL = 1
         const val INTEGRATION_RETRY_SECONDS = 10L
     }
+}
+
+/** The state a failed `kaptain/register` leads to, from HA's error code. */
+internal fun registerFailureState(code: String?): ControlConnection.State = when (code) {
+    "unauthorized" -> ControlConnection.State.REFUSED  // Linked to another Home Assistant user.
+    "unsupported_protocol" -> ControlConnection.State.UPDATE_NEEDED
+    "unknown_command" -> ControlConnection.State.INTEGRATION_MISSING
+    else -> ControlConnection.State.OFFLINE
 }
