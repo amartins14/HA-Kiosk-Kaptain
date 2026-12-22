@@ -328,6 +328,7 @@ and other personal details out of what you post.
 
 ## License
 
-[MIT](LICENSE). Code and wake-word models from other projects keep their own licences
-(Apache-2.0), listed in [NOTICE.md](android/app/src/main/cpp/NOTICE.md). The libraries bundled
-with the panel carry theirs in [its folder](custom_components/kaptain/frontend).
+[MIT](LICENSE). Code and wake-word models copied from other projects stay under Apache-2.0.
+[NOTICE.md](android/app/src/main/cpp/NOTICE.md) lists them and the libraries fetched at build
+time, which have their own licences. The libraries bundled with the panel carry theirs in
+[its folder](custom_components/kaptain/frontend).
