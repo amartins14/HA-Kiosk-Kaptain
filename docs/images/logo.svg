@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" role="img" aria-label="Kiosk Kaptain">
+  <!-- A wall tablet with a ship's wheel on its screen: the captain of the kiosks. -->
+  <rect x="4" y="12" width="120" height="104" rx="18" fill="#0b2a45"/>
+  <rect x="14" y="22" width="100" height="76" rx="7" fill="#0288d1"/>
+  <circle cx="64" cy="107" r="3.5" fill="#41bdf5"/>
+  <g fill="none" stroke="#ffffff" stroke-width="5" stroke-linecap="round">
+    <circle cx="64" cy="60" r="21"/>
+    <circle cx="64" cy="60" r="7"/>
+    <path d="M72.0 60.0L97.0 60.0"/>
+    <circle cx="97.0" cy="60.0" r="3.6" fill="#ffffff" stroke="none"/>
+    <path d="M69.66 65.66L87.33 83.33"/>
+    <circle cx="87.33" cy="83.33" r="3.6" fill="#ffffff" stroke="none"/>
+    <path d="M64.0 68.0L64.0 93.0"/>
+    <circle cx="64.0" cy="93.0" r="3.6" fill="#ffffff" stroke="none"/>
+    <path d="M58.34 65.66L40.67 83.33"/>
+    <circle cx="40.67" cy="83.33" r="3.6" fill="#ffffff" stroke="none"/>
+    <path d="M56.0 60.0L31.0 60.0"/>
+    <circle cx="31.0" cy="60.0" r="3.6" fill="#ffffff" stroke="none"/>
+    <path d="M58.34 54.34L40.67 36.67"/>
+    <circle cx="40.67" cy="36.67" r="3.6" fill="#ffffff" stroke="none"/>
+    <path d="M64.0 52.0L64.0 27.0"/>
+    <circle cx="64.0" cy="27.0" r="3.6" fill="#ffffff" stroke="none"/>
+    <path d="M69.66 54.34L87.33 36.67"/>
+    <circle cx="87.33" cy="36.67" r="3.6" fill="#ffffff" stroke="none"/>
+  </g>
+</svg>
