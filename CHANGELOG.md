@@ -5,6 +5,8 @@ Versions: integration `kaptain` / Android app.
 ## Unreleased
 
 ### Changed
+- Documentation only: a new README with a logo, screenshots made from sample data, install
+  buttons, and sections on limits, removing Kiosk Kaptain and where its data is kept.
 - Tests only, nothing that ships: the test run against Home Assistant 2026.12 passes again.
   `scripts/test_ha_release.sh` now uses the package versions that the tested Home Assistant
   release pins, and one test no longer uses a device lookup that Home Assistant deprecated.

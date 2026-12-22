@@ -11,6 +11,15 @@ from custom_components.kaptain.registry import async_find_device
 INSTALL_ID = "1b4e28ba-2fa1-11d2-883f-0016d3cca427"
 
 
+def test_readme_badge_matches_manifest():
+    root = Path(__file__).parents[1]
+    manifest = root / "custom_components/kaptain/manifest.json"
+    version = json.loads(manifest.read_text(encoding="utf-8"))["version"]
+    readme = (root / "README.md").read_text(encoding="utf-8")
+    assert f"badge/version-{version}-" in readme, "README version badge must show manifest.json's version"
+    assert f'alt="Version {version}"' in readme
+
+
 def test_const_version_matches_manifest():
     manifest = Path(__file__).parent.parent / "custom_components" / "kaptain" / "manifest.json"
     assert json.loads(manifest.read_text(encoding="utf-8"))["version"] == VERSION
