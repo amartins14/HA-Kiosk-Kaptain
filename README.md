@@ -15,7 +15,7 @@
   <img src="https://img.shields.io/badge/Home%20Assistant-2025.1.0%2B-41BDF5?style=for-the-badge&logo=homeassistant&logoColor=white" alt="Home Assistant 2025.1.0 or newer">
   <img src="https://img.shields.io/badge/version-0.31.5-18BCF2?style=for-the-badge" alt="Version 0.31.5">
   <a href="https://github.com/amartins14/HA-Kiosk-Kaptain/actions/workflows/ci.yml"><img src="https://img.shields.io/badge/CI-GitHub%20Actions-2088FF?style=for-the-badge&logo=githubactions&logoColor=white" alt="CI"></a>
-  <a href="LICENSE"><img src="https://img.shields.io/badge/License-Apache--2.0-blue?style=for-the-badge" alt="Apache-2.0 licence"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-blue?style=for-the-badge" alt="MIT licence"></a>
 </p>
 
 <p align="center">
@@ -240,6 +240,15 @@ public interface, so a new Home Assistant release can change how they look or be
   the APKs in `/config/kaptain_apps/`. Delete them by hand if you don't want them. History
   that Home Assistant's recorder kept stays until the recorder purges it. The Home
   Assistant users you made for tablets stay too.
+- **Changes to revert by hand:** removing Kiosk Kaptain does not undo what the Voice tab
+  [changed in Home Assistant's own settings](#changes-to-home-assistants-own-settings):
+  the agent's instructions, other names for areas and entities, and *Prefer handling
+  commands locally* on the assistant.
+- **Sign-ins stay listed:** signing out on a tablet, or uninstalling the app, only clears
+  the tablet's copy of the sign-in. Its refresh token stays on that Home Assistant user
+  until you delete it in the user's profile (**Security** → **Refresh tokens**) or Home
+  Assistant expires it. Check this if a tablet signed in as a real person rather than a
+  dedicated user.
 - **Forget one tablet:** **Remove** on its Overview tab deletes its settings,
   conversations and device. **Reject** removes the device but keeps the record, so it
   stays blocked. Neither clears the settings kept on the tablet, so turn kiosk mode off
@@ -261,6 +270,20 @@ public interface, so a new Home Assistant release can change how they look or be
 The integration connects to GitHub (`api.github.com` and the release download) to fetch
 the app when it does not already have the matching version. It sends no data about your
 home or your tablets.
+
+### Changes to Home Assistant's own settings
+
+The Voice tab can also change settings that belong to Home Assistant or to another
+integration. It does so only when you use these controls, and they apply beyond Kiosk
+Kaptain:
+
+- **Agent instructions:** saving them overwrites the conversation agent's prompt, kept in
+  that agent integration's own settings. Kiosk Kaptain keeps no copy of the old text.
+- **Other names:** adding or removing one edits the aliases of an area or entity in Home
+  Assistant's registries, which changes what Assist understands everywhere.
+- **Answer simple commands locally:** this turns on *Prefer handling commands locally* for
+  the tablet's assistant, which other voice devices may share. Turn it off again under
+  Settings → Voice assistants.
 
 ### Privacy
 
@@ -305,6 +328,6 @@ and other personal details out of what you post.
 
 ## License
 
-[Apache-2.0](LICENSE). Code and wake-word models from other projects are listed in
-[NOTICE.md](android/app/src/main/cpp/NOTICE.md); the libraries bundled with the panel carry
-their own licences in [its folder](custom_components/kaptain/frontend).
+[MIT](LICENSE). Code and wake-word models from other projects keep their own licences
+(Apache-2.0), listed in [NOTICE.md](android/app/src/main/cpp/NOTICE.md). The libraries bundled
+with the panel carry theirs in [its folder](custom_components/kaptain/frontend).
