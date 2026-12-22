@@ -128,8 +128,9 @@ Copy `custom_components/kaptain` into the test instance's
 **Kiosk Kaptain** under Settings → Devices & services. Panel-only changes
 (`frontend/panel.js`) need no restart: reload the browser.
 
-Bump `VERSION` in `const.py` and `version` in `manifest.json` together; the panel URL
-includes the version so browsers fetch the new file.
+Bump `VERSION` in `const.py`, `version` in `manifest.json` and the version badge in
+`README.md` together (tests check that they agree); the panel URL includes the version so
+browsers fetch the new file.
 
 ## Conventions
 
