@@ -312,6 +312,7 @@ its speech-to-text, conversation agent and text-to-speech may be cloud services.
 cd android && ./gradlew testDebugUnitTest lintDebug assembleDebug    # the app
 node --check custom_components/kaptain/frontend/panel.js              # panel syntax
 node --test tests/test_panel.mjs tests/test_external_app.mjs          # panel and sign-in script
+node --test tests/test_screensaver.mjs                                # screensaver script (needs Chrome)
 pytest -q tests                                                       # integration (Linux or WSL)
 ```
 

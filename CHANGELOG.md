@@ -4,6 +4,13 @@ Versions: integration `kaptain` / Android app.
 
 ## Unreleased
 
+### Fixed
+- **The screensaver now covers open popups.** With a popup open in Home Assistant, such as
+  a light's, the screensaver started behind it, so the popup stayed on the screen. The
+  screensaver now covers the whole screen, also when a popup opens while it is showing.
+  The popup stays open underneath, and the touch that ends the screensaver doesn't press
+  anything in it.
+
 ### Changed
 - Documentation only: a new README with a logo, screenshots made from sample data, install
   buttons, and sections on limits, removing Kiosk Kaptain and where its data is kept.

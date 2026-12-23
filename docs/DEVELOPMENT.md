@@ -23,9 +23,19 @@ The script behind `window.externalApp` has its own test, run from the repository
 node --test tests/test_external_app.mjs
 ```
 
+The screensaver script (`assets/screensaver.js`) is tested in a headless Chrome with a
+throwaway profile, against a stand-in page with popups. Set `CHROME` to the browser if it
+isn't found; without one the tests are skipped:
+
+```sh
+node --test tests/test_screensaver.mjs
+```
+
 The sign-in bridge also has a test that needs a real WebView: a child frame is refused,
 and an answer never reaches a page that replaced the one that asked. CI only compiles it, so
-run it on an emulator when you change the bridge, its script or `androidx.webkit`:
+run it on an emulator when you change the bridge, its script or `androidx.webkit`. The same
+command runs `ScreenRoutineTest`: the brightness schedule, screensaver and screen off in the
+real app with a popup open. Run it when you change `ScreenController` or the screensaver:
 
 ```sh
 cd android

@@ -7,6 +7,7 @@ on:
     paths:
       - "android/**"
       - "tests/test_external_app.mjs"
+      - "tests/test_screensaver.mjs"
       - ".github/workflows/android.yml"
   workflow_dispatch:
 
@@ -27,9 +28,9 @@ jobs:
         working-directory: android
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
-      - name: External app script tests
+      - name: App script tests (the screensaver one uses the runner's Chrome)
         working-directory: .
-        run: node --test tests/test_external_app.mjs
+        run: node --test tests/test_external_app.mjs tests/test_screensaver.mjs
       - uses: actions/setup-java@cf277c60eb25467037889841efdb72551f06f6c3 # v4.9.1
         with:
           distribution: temurin
